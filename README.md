@@ -4,10 +4,10 @@
 
 ## Fitxa de l'equip
 
-- Integrants: **[nom i cognoms]** i **[nom i cognoms]**
-- Repositori compartit: **[URL del repositori]**
-- Branca de treball habitual: **[nom de la branca]**
-- Data d'inici: **[AAAA-MM-DD]**
+- Integrants: **[Noel Alvarez]** i **[Pau Nuet]**
+- Repositori compartit: **[https://github.com/Watermelon-ICE67/ComputerCenterShop_v1_javafx_NP.git]**
+- Branca de treball habitual: **[Main]**
+- Data d'inici: **[17/11/2026]**
 - Última actualització: **[AAAA-MM-DD]**
 
 ## Propòsit del projecte
@@ -18,11 +18,11 @@ El repositori ha de mostrar el procés de treball real de l'equip. No es tracta 
 
 ## Punt de partida
 
-- Repositori *starter* utilitzat: **[URL o nom del repositori]**
-- Gestor de base de dades relacional utilitzat: **[indiqueu-lo]**
-- Connector utilitzat: **[indiqueu-lo]**
-- Entorn de desenvolupament: **[indiqueu-lo]**
-- Comandament o acció que fem servir per comprovar l'execució: **[completeu-lo]**
+- Repositori *starter* utilitzat: **[https://github.com/Watermelon-ICE67/ComputerCenterShop_v1_javafx_NP.git]**
+- Gestor de base de dades relacional utilitzat: **[HP]**
+- Connector utilitzat: **[Jdbc]**
+- Entorn de desenvolupament: **[Eclipse]**
+- Comandament o acció que fem servir per comprovar l'execució: **[clean javafx:run]**
 
 > No incorporeu ORM, Hibernate, ObjectDB, MongoDB, serveis externs ni persistència principal en fitxers. Aquests elements no formen part de RA2.
 
@@ -41,13 +41,13 @@ Marqueu una tasca quan la prova i el rastre al repositori estiguin recollits. El
 
 ### M1 · Base JDBC operativa
 
-- [ ] [RA2-ISSUE-01 · Preparar el projecte JDBC](issues/RA2-ISSUE-01-preparar-projecte-jdbc.md)
-- [ ] [RA2-ISSUE-02 · Connector, URL i connexió](issues/RA2-ISSUE-02-revisar-connector-url-connexio.md)
-- [ ] [RA2-ISSUE-03 · Estructura relacional](issues/RA2-ISSUE-03-crear-estructura-relacional.md)
+- [X] [RA2-ISSUE-01 · Preparar el projecte JDBC](issues/RA2-ISSUE-01-preparar-projecte-jdbc.md)
+- [X] [RA2-ISSUE-02 · Connector, URL i connexió](issues/RA2-ISSUE-02-revisar-connector-url-connexio.md)
+- [X] [RA2-ISSUE-03 · Estructura relacional](issues/RA2-ISSUE-03-crear-estructura-relacional.md)
 
 ### M2 · Operacions relacionals principals
 
-- [ ] [RA2-ISSUE-04 · Inserció de dades](issues/RA2-ISSUE-04-inserir-producte-preparedstatement.md)
+- [X] [RA2-ISSUE-04 · Inserció de dades](issues/RA2-ISSUE-04-inserir-producte-preparedstatement.md)
 - [ ] [RA2-ISSUE-05 · Actualització d'estoc](issues/RA2-ISSUE-05-actualitzar-estoc.md)
 - [ ] [RA2-ISSUE-06 · Eliminació controlada](issues/RA2-ISSUE-06-eliminar-producte-controlat.md)
 - [ ] [RA2-ISSUE-07 · Consultes i resultats](issues/RA2-ISSUE-07-consultar-inventari-resultset.md)
@@ -76,10 +76,60 @@ Dupliqueu aquest bloc per a cada *issue* que completeu. Escriviu amb les vostres
 - Decisió aplicada: **[què heu decidit fer i per què]**
 - Canvis fets: **[fitxers o parts del projecte modificades]**
 - Prova realitzada: **[cas que heu provat i resultat observat]**
-- Evidència: **[enllaç a captura, registre, vídeo breu o apartat del repositori]**
+- Evidència: **[]**
 - *Commit* o *pull request*: **[enllaç o identificador]**
 - Explicació individual: **[què pot explicar cada integrant sobre aquesta tasca]**
 - Ús d'IA, si n'hi ha hagut: **[consulta feta, ajuda rebuda i comprovació pròpia]**
+
+
+### RA2-ISSUE-01 · [Preparar el projecte JDBC]
+
+- Estat: **comprovat**
+- Persona que l'ha iniciat: **[Pau]**
+- Problema inicial: **[Verificar el funcionament]**
+- Decisió aplicada: **[Instal·lar, compilar i executar]**
+- Canvis fets: **[Executar desde el build]**
+- Prova realitzada: **[Executar desde el build]**
+- Evidència: **[veure captura1]**
+- *Commit* o *pull request*: **[fe82412]**
+- Explicació individual: **[què pot explicar cada integrant sobre aquesta tasca]**
+- Ús d'IA, si n'hi ha hagut: **[consulta feta, ajuda rebuda i comprovació pròpia]**
+
+### RA2-ISSUE-02 · Connector, URL i connexió
+
+- Estat: **comprovat**
+- Persona que l'ha iniciat: **Pau Nuet**
+- Problema inicial: **`connect()` només llegia les propietats de sistema i llançava l'excepció "RA2-ISSUE-02 pendent" sense obrir cap connexió.**
+- Decisió aplicada: **Obrir la connexió amb `DriverManager.getConnection(url, user, password)` i guardar-la al camp `conn`. Es mantenen les propietats `computercenter.db.url`, `computercenter.db.user` i `computercenter.db.password`, amb valors per defecte d'H2 local, perquè la configuració es pugui canviar sense tocar el codi.**
+- Canvis fets: **`src/dao/ProductDaoImplJDBC.java` (mètode `connect()`).**
+- Prova realitzada: **Execució de `Ra2JdbcDemo`. Ja no apareix l'error de RA2-ISSUE-02 i el programa s'atura a l'error de RA2-ISSUE-03 (`initSchema`), que encara és pendent.**
+- Evidència: **[veure captura2]**
+- *Commit o pull request*: **[fe82412]**
+- Explicació individual: **Puc explicar que `DriverManager` obre la connexió JDBC a partir de la URL, l'usuari i la contrasenya; que el connector és la dependència d'H2 del `pom.xml`; que `System.getProperty(clau, valorPerDefecte)` permet canviar la configuració amb `-D`; i que la connexió es guarda a `conn` perquè la resta de mètodes del DAO la puguin reutilitzar.**
+
+### RA2-ISSUE-03 · Implementar estructura relacional
+
+- Estat: **comprovat**
+- Persona que l'ha iniciat: **Pau Nuet**
+- Problema inicial: **`initSchema()` només llançava l'excepció "RA2-ISSUE-03 pendent" i no creava cap taula.**
+- Decisió aplicada: **Crear amb DDL, des del DAO i amb `Statement` dins d'un try-with-resources, les taules `products` i `inventory_history` (amb clau forana a `products`) i l'alias `STOCK_ALERT_LIMIT` que apunta al mètode `stockAlertLimit`. Es fa servir `CREATE ... IF NOT EXISTS` i el seed de 3 productes només s'insereix si la taula `products` és buida, perquè no es dupliquin dades en executar-ho més d'una vegada.**
+- Canvis fets: **`src/dao/ProductDaoImplJDBC.java` (mètode `initSchema()` i import de `Statement`).**
+- Prova realitzada: **Execució de `Ra2JdbcDemo` dues vegades: `initSchema()` passa sense error i el programa s'atura a l'error de RA2-ISSUE-07 (`getInventory`), que encara és pendent. La segona execució dona el mateix resultat, sense duplicats.**
+- Evidència: **[veure captura 3]**
+- *Commit o pull request*: **[fe82412]**
+- Explicació individual: **Puc explicar què és un DDL i per què faig servir `IF NOT EXISTS`; què fa la clau forana entre `inventory_history` i `products`; què és un alias a H2 i com enllaça amb el mètode Java `stockAlertLimit`; i per què comprovo `COUNT(*)` abans d'inserir el seed perquè no es dupliquin productes.**
+
+### RA2-ISSUE-04 · Implementar inserció amb PreparedStatement
+
+- Estat: **comprovat**
+- Persona que l'ha iniciat: **Pau Nuet**
+- Problema inicial: **`insertProduct()` només llançava l'excepció "RA2-ISSUE-04 pendent" i no inseria cap producte a la base de dades.**
+- Decisió aplicada: **Fer la inserció amb `PreparedStatement` i la sentència `INSERT INTO products(name, wholesaler_price, available, stock) VALUES (?, ?, ?, ?)`, assignant cada valor amb els setters i retornant el resultat d'`executeUpdate()` (files afectades). No es concatenen valors dins del SQL, i l'`id` el genera la base de dades.**
+- Canvis fets: **`src/dao/ProductDaoImplJDBC.java` (mètode `insertProduct()` i import de `PreparedStatement`).**
+- Prova realitzada: **Com que la consulta de l'ISSUE-07 encara és pendent, he fet una classe de prova temporal que insereix `Dock USB-C` i després consulta la taula amb JDBC. La inserció retorna 1 fila afectada i el producte apareix a la consulta posterior amb preu 35.00 i estoc 4.**
+- Evidència: **[veure captura4]**
+- *Commit o pull request*: **[fe82412]**
+- Explicació individual: **Puc explicar què és un `PreparedStatement` i per què els `?` eviten concatenar valors i la injecció SQL; què retorna `executeUpdate()`; per què l'`id` no s'assigna a mà (columna `IDENTITY`); i per què vaig haver de fer una prova a part per veure la consulta posterior.**
 
 ## Proves que hem de poder repetir
 
